@@ -6,7 +6,7 @@ featured: true
 state: Tennessee
 county: Decatur
 acreage: "5.47"
-price: $45,000
+price: $43,500
 listedBy: Tony Alcott, II
 listedByCompany: United Country Real Estate — River City Realty
 address: 1526 Ray Miller Road, Sugar Tree, TN 38380
