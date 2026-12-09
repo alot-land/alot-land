@@ -14,9 +14,9 @@ Re-run it any time the photos change:
 
     python3 scripts/area-guide/build.py
 
-It reads the photos in scripts/area-guide/photos/ (ordered by filename),
-writes public/guides/sugar-tree-vista-area-guide.pdf, and refuses to write
-anything if the source PDF is not the shape it expects.
+It reads base.pdf plus the photos in scripts/area-guide/photos/ (ordered by
+filename), writes public/guides/sugar-tree-vista-area-guide.pdf, and refuses
+to write anything if base.pdf is not the shape it expects. Safe to re-run.
 """
 import io
 import re
@@ -31,8 +31,15 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).parent
+
+# base.pdf is the untouched three-page document: Ponderosa already removed,
+# photo placeholders still in. It is the INPUT and is never written to, so this
+# script is re-runnable — building from the published file instead would fail
+# the second time, because the placeholders it looks for would already be gone.
+BASE = HERE / "base.pdf"
 PDF = ROOT / "public/guides/sugar-tree-vista-area-guide.pdf"
-PHOTOS = Path(__file__).parent / "photos"
+PHOTOS = HERE / "photos"
 
 PAGE = (612, 792)
 
@@ -42,9 +49,13 @@ STRIP_X, STRIP_Y = 65.16, 335.6
 CELL_W, CELL_H = 160.56, 87.0
 CELLS = 3
 
+# Land, then water, then town — and the water shot sits directly above the
+# "ON THE WATER" section it introduces. Beech Bend is a Decatur County
+# riverfront park with public ramps, which is the point: every water image in
+# this guide has to be somewhere a buyer can actually go.
 CAPTIONS = [
     "Your ridgeline view",
-    "Parsons — 20 minutes away",
+    "The Tennessee River at Beech Bend",
     "Downtown Parsons",
 ]
 
@@ -154,7 +165,7 @@ def main() -> None:
     if len(CAPTIONS) != CELLS:
         sys.exit("CAPTIONS must have one entry per cell")
 
-    writer = pypdf.PdfWriter(clone_from=str(PDF))
+    writer = pypdf.PdfWriter(clone_from=str(BASE))
     page = writer.pages[0]
 
     stream = page._get_contents_as_bytes().decode("latin-1")
