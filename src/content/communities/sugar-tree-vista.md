@@ -8,18 +8,6 @@ ctaLabel: Get More Information
 ctaUrl: /sugar-tree-vista
 showVideo: false
 amenityPhotos:
-  - image: https://res.cloudinary.com/doex0egtl/image/upload/f_auto,q_auto,w_1600,c_limit/v1783715343/2_IMG_9163_al2nsw.jpg
-    caption: Ponderosa Private Marina 3 with Boat Launch Miles from Property
-    category: Recreation
-  - image: https://res.cloudinary.com/doex0egtl/image/upload/f_auto,q_auto,w_1600,c_limit/v1783715344/1_IMG_9152_rikuqt.jpg
-    caption: Ponderosa Private Marina 3 with Boat Launch Miles from Property
-    category: Recreation
-  - image: https://res.cloudinary.com/doex0egtl/image/upload/f_auto,q_auto,w_1600,c_limit/v1783715345/4_IMG_9150_n0bsz6.jpg
-    caption: Ponderosa Private Marina 3 with Boat Launch Miles from Property
-    category: Recreation
-  - image: https://res.cloudinary.com/doex0egtl/image/upload/f_auto,q_auto,w_1600,c_limit/v1783715343/3_IMG_9165_wtxrmy.jpg
-    caption: Ponderosa Private Marina 3 with Boat Launch Miles from Property
-    category: Recreation
   - image: https://res.cloudinary.com/doex0egtl/image/upload/f_auto,q_auto,w_1600,c_limit/v1783715354/6_IMG_9098_2_mp36pw.jpg
     caption: Beech Bend Park - Camping, Fishing and Recreation in Parsons
     category: Recreation

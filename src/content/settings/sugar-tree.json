@@ -106,7 +106,7 @@
       "show": true,
       "eyebrow": "Explore the Area",
       "heading": "Everything to Do, <em>All Around You</em>",
-      "body": "Click a pin for the full listing, one-click directions, and Street View. From the closest boat launch to Kentucky Lake day-trips, here's what's waiting just outside your gate.",
+      "body": "Click a pin for the full listing, one-click directions, and Street View. From state parks and river marinas to Kentucky Lake day-trips, here's what's waiting just outside your gate.",
       "footnote": "Drive times are approximate."
     },
     "guideCta": {
@@ -121,10 +121,6 @@
       "heading": "Tennessee's <em>big backyard</em> &mdash; in the path of growth.",
       "body": "Sugar Tree Vista sits in the highlands of Decatur County &mdash; off Ray Miller Rd &amp; Low Gap Rd, Sugar Tree, TN 38380 &mdash; on the ridgelines near the Tennessee River where it widens into Kentucky Lake, one of the largest lakes east of the Mississippi. This is small-town Tennessee at its best: quiet roads, real neighbors, and natural beauty in every direction.",
       "drives": [
-        {
-          "time": "8 min",
-          "place": "The Ponderosa boat launch — Tennessee River / Kentucky Lake"
-        },
         {
           "time": "20 min",
           "place": "Natchez Trace State Park"

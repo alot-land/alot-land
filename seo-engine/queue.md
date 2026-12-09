@@ -31,7 +31,7 @@ changes that page. Tick something off by moving its row to **Done**.
 | 9 | **Publish the three GHL workflows** (showing, consult, area guide) | Built and drafted, not published. Both calendars and all eight forms are already wired into the site and returning 200. | David | todo |
 | 10 | **Set Sugar Tree lot statuses to Available** | Currently "coming soon". Flip when the sale opens — the badge, page title, social stamp and the AggregateOffer price range all follow the field. | David | todo |
 | 11 | **Add vendors** to Preferred Vendors | The page is linked in the nav and empty. The CMS is ready. | David | todo |
-| 12 | **Self-host 4 things-to-do photos** (Ponderosa, Mousetail, Natchez Trace, Parsons) | Currently hotlinked from third parties — they can break or raise rights questions. | David | todo |
+| 12 | **Self-host 7 map-pin photos** (Cherokee Marina, Beech Bend, Nathan Bedford Forrest, TN River Golf, Pearl Farm, Birdsong, Patsy Cline) | Currently hotlinked from third parties — they can break or raise rights questions. The old entry named the wrong four places; these are the pins that actually hotlink. | David | todo |
 | 13 | **Google Business Profile for Goldstone** at 7301 N 16th St | alot.land is a national play and does not need a GBP; Goldstone is local and does. Use the real office, never a registered-agent address — Google rejects those. | David | todo |
 
 ## Waiting on something
