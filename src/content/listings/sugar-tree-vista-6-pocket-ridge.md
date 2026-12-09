@@ -6,7 +6,7 @@ featured: true
 state: Tennessee
 county: Decatur
 acreage: "5.38"
-price: $59,900
+price: $55,000
 hidePrice: false
 listedBy: Tony Alcott, II
 listedByCompany: United Country Real Estate — River City Realty
