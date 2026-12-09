@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEntry } from 'astro:content';
+import { siteConfig } from '../../config/site.js';
+
+// Where the GoHighLevel area-guide form should redirect after submit.
+//
+// It used to redirect straight at the PDF, which tore the visitor out of the
+// site — the browser left alot.land and sat on a PDF viewer with no way back.
+// Pointing GHL here instead keeps them on the site, opens the guide in its own
+// tab, and gives us a real post-conversion page to measure and to sell from.
+//
+// No auto-open on load. window.open() outside a click handler is blocked by
+// default in Chrome and Safari, and a blocked popup shows a warning bar that
+// looks broken. One deliberate click on a target="_blank" link always works.
+const contactSettings = await getEntry('settings', 'contact');
+const phone    = contactSettings?.data.phone    ?? siteConfig.phone;
+const phoneRaw = contactSettings?.data.phoneRaw ?? siteConfig.phoneRaw;
+
+const PDF = '/guides/sugar-tree-vista-area-guide.pdf';
+---
+
+<BaseLayout
+  title="Your Area Guide is ready"
+  description="Download the Sugar Tree Vista area guide — drive times, things to do, the lake, and what makes this corner of Decatur County, Tennessee special."
+  noindex={true}
+>
+  <section class="wrap">
+    <p class="eyebrow">Sugar Tree Vista</p>
+    <h1>Your Area Guide is ready.</h1>
+    <p class="lede">
+      Open it below &mdash; it opens in a new tab, so you can keep browsing the lots.
+      We&rsquo;ve emailed you a copy as well.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" href={PDF} target="_blank" rel="noopener" id="guide-link">
+        Open the Area Guide (PDF)
+      </a>
+      <a class="btn" href="/sugar-tree-vista/#lots">Back to the lots</a>
+    </div>
+
+    <div class="next">
+      <h2>While you have it open</h2>
+      <ul>
+        <li><a href="/sugar-tree-vista/#lots">See which lots are still available</a> &mdash; 5.4 to 11.4 acres, unrestricted.</li>
+        <li><a href="/sugar-tree-vista/#explore">Explore the area map</a> &mdash; filter by water, parks, golf and day-trips.</li>
+        <li>Questions, or want to walk one? Call or text <a href={`tel:+1${phoneRaw}`}>{phone}</a>.</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap { max-width: 720px; margin: 0 auto; padding: 72px 20px 96px; }
+  .eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+             color: #8f6e00; font-weight: 700; margin: 0 0 10px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(1.9rem, 4vw, 2.6rem);
+       line-height: 1.12; margin: 0 0 14px; color: #0a1628; }
+  .lede { font-size: 1.05rem; line-height: 1.6; color: #41506a; margin: 0 0 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center;
+         padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none;
+         border: 1px solid #0a1628; color: #0a1628; }
+  .btn.primary { background: #0a1628; color: #fff; }
+  .btn:hover { opacity: .88; }
+  .next { border-top: 1px solid #e3e7ee; padding-top: 26px; }
+  .next h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em;
+             color: #41506a; margin: 0 0 14px; }
+  .next ul { margin: 0; padding-left: 20px; line-height: 1.85; color: #41506a; }
+  .next a { color: #3b55a3; }
+</style>

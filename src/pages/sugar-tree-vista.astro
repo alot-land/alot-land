@@ -547,6 +547,14 @@ const drives = [
   @media(max-width:820px){.area-grid{flex-direction:column}.area-listing{flex:auto}#areamap{height:400px}}
   .area-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;font-size:.82rem;color:var(--ink-soft)}
   .area-legend span{display:inline-flex;align-items:center;gap:7px}
+  .area-legend button{display:inline-flex;align-items:center;gap:7px;font:inherit;color:var(--ink-soft);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;
+    transition:opacity .15s,border-color .15s,background .15s}
+  .area-legend button:hover{border-color:var(--ink-soft)}
+  .area-legend button:focus-visible{outline:2px solid var(--meadow);outline-offset:2px}
+  .area-legend button[aria-pressed="false"]{opacity:.42;background:#f2f4f8}
+  .area-legend button[aria-pressed="false"] i{filter:grayscale(1)}
+  .area-legend .legend-note{opacity:.75}
   .area-legend i{width:13px;height:13px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18)}
 
   .lotmap{padding:74px 0;background:var(--paper-2)}
@@ -937,13 +945,14 @@ const drives = [
       <div class="area-mapwrap"><div id="areamap"></div></div>
       <aside class="area-listing" id="area-listing"></aside>
     </div>
-    <div class="area-legend">
-      <span><i style="background:#f5b800"></i> The property</span>
-      <span><i style="background:#3b55a3"></i> Water &amp; marinas</span>
-      <span><i style="background:#2e6b34"></i> State parks</span>
-      <span><i style="background:#8f6e00"></i> Golf</span>
-      <span><i style="background:#0a1628"></i> Town</span>
-      <span><i style="background:#c47f17"></i> Kentucky Lake day-trips</span>
+    <div class="area-legend" id="area-filters" role="group" aria-label="Filter map pins by category">
+      <button type="button" class="on" data-cat="water"><i style="background:#3b55a3"></i> Water &amp; marinas</button>
+      <button type="button" class="on" data-cat="park"><i style="background:#2e6b34"></i> State parks</button>
+      <button type="button" class="on" data-cat="golf"><i style="background:#8f6e00"></i> Golf</button>
+      <button type="button" class="on" data-cat="town"><i style="background:#0a1628"></i> Town</button>
+      <button type="button" class="on" data-cat="day"><i style="background:#c47f17"></i> Kentucky Lake day-trips</button>
+      <button type="button" id="area-filters-all">Show all</button>
+      <span class="legend-note"><i style="background:#f5b800"></i> The property (always shown)</span>
     </div>
     <p style="font-size:.72rem;margin-top:10px" set:html={txt('explore','footnote','Drive times are approximate.')}></p>
   </div>
@@ -1264,6 +1273,7 @@ const drives = [
     var EMOJI={water:'🌊',park:'🌲',golf:'⛳',town:'🏙️',day:'⛴️',prop:'📍'};
     function render(p){
       var col=COL[p.c];
+      panel.dataset.cat = p.c || '';
       var photo = p.img
         ? '<div class="al-photo" style="background-image:url(\''+p.img+'\')"></div>'
         : '<div class="al-photo al-photo-emoji" style="background:linear-gradient(135deg,'+col+',#0a1628)">'+(EMOJI[p.c]||'📍')+'</div>';
@@ -1283,9 +1293,49 @@ const drives = [
       m.on('click',function(){ render(p); map.panTo([p.lat,p.lng]); });
       return m;
     }
-    PTS.forEach(function(p){ addPin(p,false); });
-    addPin(PROP,true).openTooltip();
+    // Keep each pin with its point so the legend can hide and show them.
+    // The legend used to be a colour key that looked clickable but wasn't —
+    // people tried to filter with it, so now it actually does.
+    var pins=PTS.map(function(p){ return {p:p,m:addPin(p,false)}; });
+    var propMarker=addPin(PROP,true); propMarker.openTooltip();
     render(PROP);
+
+    var bar=document.getElementById('area-filters');
+    if(bar){
+      var btns=[].slice.call(bar.querySelectorAll('button[data-cat]'));
+      var allBtn=document.getElementById('area-filters-all');
+      btns.forEach(function(b){ b.setAttribute('aria-pressed','true'); });
+
+      function apply(){
+        var on={};
+        btns.forEach(function(b){ on[b.dataset.cat]=b.getAttribute('aria-pressed')==='true'; });
+        var shown=0;
+        pins.forEach(function(x){
+          if(on[x.p.c]){ if(!map.hasLayer(x.m)) x.m.addTo(map); shown++; }
+          else if(map.hasLayer(x.m)) map.removeLayer(x.m);
+        });
+        // The property pin is never filtered out — it is what the page is about.
+        if(!map.hasLayer(propMarker)) propMarker.addTo(map);
+        if(allBtn) allBtn.hidden = shown===pins.length;
+        // If the open panel belongs to a category just hidden, fall back to
+        // the property rather than leaving a card for an invisible pin.
+        if(panel.dataset.cat && !on[panel.dataset.cat]) render(PROP);
+      }
+
+      btns.forEach(function(b){
+        b.addEventListener('click',function(){
+          b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true' ? 'false' : 'true');
+          apply();
+        });
+      });
+      if(allBtn){
+        allBtn.addEventListener('click',function(){
+          btns.forEach(function(b){ b.setAttribute('aria-pressed','true'); });
+          apply();
+        });
+      }
+      apply();
+    }
   })();
 
   // ===== Community lot map (only renders if lots have GPS) =====
